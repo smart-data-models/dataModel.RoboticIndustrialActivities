@@ -1,52 +1,97 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Pallet: 
-      $ref: "https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/Pallet/model.yaml#/Pallet"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/Pallet/swagger.yaml
 info:
-  description:  |
-    A pallet containing pieces for manufacturing.
   title: Pallet
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Pallet
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/Pallet/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/Pallet/examples/example-normalized.jsonld"
+  description: A pallet containing pieces for manufacturing.
+  version: 0.0.1
+externalDocs:
+  description: Pallet data model
+  url: https://github.com/smart-data-models/dataModel.RoboticIndustrialActivities/tree/master/Pallet
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getPalletEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Pallet
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Pallet'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/Pallet/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Pallet:0001
+                    type: Pallet
+                    manufacturabilityOnFlexEdge: canProcess
+                    palletId: '0001'
+                    priority: 3
+                    refGoingTo: urn:ngsi-ld:RoboticCell:FlexEdge
+                    refPalletLocation: urn:ngsi-ld:Location:ShopFloor
+                    status: loading
+                    timeOfLoading: '2000-01-01T00:00:00Z'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.RoboticIndustrialActivities/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/Pallet/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Pallet:0001
+                    type: Pallet
+                    manufacturabilityOnFlexEdge:
+                      type: Property
+                      value: CanProcess
+                    palletId:
+                      type: Property
+                      value: '0001'
+                    priority:
+                      type: Property
+                      value: 3
+                    refGoingTo:
+                      type: Relationship
+                      object: urn:ngsi-ld:RoboticCell:FlexEdge
+                    refPalletLocation:
+                      type: Relationship
+                      object: urn:ngsi-ld:Location:ShopFloor
+                    status:
+                      type: Property
+                      value: loading
+                    timeOfLoading:
+                      type: Property
+                      value:
+                        '@type': Datetime
+                        '@value': '2000-01-01T00:00:00Z'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.RoboticIndustrialActivities/master/context.jsonld
+components:
+  schemas:
+    Pallet:
+      $ref: https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/Pallet/model.yaml#/Pallet

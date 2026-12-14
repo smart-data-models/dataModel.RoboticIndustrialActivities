@@ -1,52 +1,99 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    RoboticCell: 
-      $ref: "https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/RoboticCell/model.yaml#/RoboticCell"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/RoboticCell/swagger.yaml
 info:
-  description:  |
-    A Robotic cell.
   title: RoboticCell
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - RoboticCell
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/RoboticCell/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/RoboticCell/examples/example-normalized.jsonld"
+  description: A Robotic cell.
+  version: 0.0.1
+externalDocs:
+  description: RoboticCell data model
+  url: https://github.com/smart-data-models/dataModel.RoboticIndustrialActivities/tree/master/RoboticCell
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getRoboticCellEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - RoboticCell
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/RoboticCell'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/RoboticCell/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:RoboticCell:FlexEdge
+                    type: RoboticCell
+                    currentPieceNumber: 4
+                    errorMessage: ''
+                    errorNumber: 0
+                    refIncomingPallet: urn:ngsi-ld:Pallet:0003
+                    refOutgoingPallet: urn:ngsi-ld:Pallet:0004
+                    refRobot: urn:ngsi-ld:Robot:FlexEdgeRobot
+                    refVacuumPump: urn:ngsi-ld:VacuumPump:FlexEdgePump
+                    totalNumberOfPieces: 12
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.RoboticIndustrialActivities/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/RoboticCell/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:RoboticCell:FlexEdge
+                    type: RoboticCell
+                    currentPieceNumber:
+                      type: Property
+                      value: 4
+                    errorMessage:
+                      type: Property
+                      value: ''
+                    errorNumber:
+                      type: Property
+                      value: 0
+                    refIncomingPallet:
+                      type: Relationship
+                      object: urn:ngsi-ld:Pallet:0003
+                    refOutgoingPallet:
+                      type: Relationship
+                      object: urn:ngsi-ld:Pallet:0004
+                    refRobot:
+                      type: Relationship
+                      value: urn:ngsi-ld:Robot:FlexEdgeRobot
+                    refVacuumPump:
+                      type: Relationship
+                      object: urn:ngsi-ld:VacuumPump:FlexEdgePump
+                    totalNumberOfPieces:
+                      type: Property
+                      value: 12
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.RoboticIndustrialActivities/master/context.jsonld
+components:
+  schemas:
+    RoboticCell:
+      $ref: https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/RoboticCell/model.yaml#/RoboticCell

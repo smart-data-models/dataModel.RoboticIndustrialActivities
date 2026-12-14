@@ -1,52 +1,101 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Piece: 
-      $ref: "https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/Piece/model.yaml#/Piece"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/Piece/swagger.yaml
 info:
-  description:  |
-    A Piece to be manufactured.
   title: Piece
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Piece
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/Piece/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/Piece/examples/example-normalized.jsonld"
+  description: A Piece to be manufactured.
+  version: 0.0.2
+externalDocs:
+  description: Piece data model
+  url: https://github.com/smart-data-models/dataModel.RoboticIndustrialActivities/tree/master/Piece
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getPieceEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Piece
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Piece'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/Piece/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Piece:0001
+                    type: Piece
+                    dateCreated: '2018-09-27T12:00:00Z'
+                    manufacturabilityOnFlexEdge: canPickUpOnly
+                    pieceID: '0001'
+                    refPieceLocation: urn:ngsi-ld:Robot:DuoCutRobot
+                    sequenceNumber: 1
+                    status: created
+                    timeEstimatedOnFlexEdge: 600
+                    weight: 37
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.RoboticIndustrialActivities/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/Piece/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Piece:0001
+                    type: Piece
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2018-09-27T12:00:00Z'
+                    manufacturabilityOnFlexEdge:
+                      type: Property
+                      value: CanPickUpOnly
+                    pieceID:
+                      type: Property
+                      value: '0001'
+                    refPieceLocation:
+                      type: Relationship
+                      object: urn:ngsi-ld:Robot:DuoCutRobot
+                    sequenceNumber:
+                      type: Property
+                      value: 1
+                    status:
+                      type: Property
+                      value: Created
+                    timeEstimatedOnFlexEdge:
+                      type: Property
+                      value: 600
+                    weight:
+                      type: Property
+                      value: 37
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.RoboticIndustrialActivities/master/context.jsonld
+components:
+  schemas:
+    Piece:
+      $ref: https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/Piece/model.yaml#/Piece

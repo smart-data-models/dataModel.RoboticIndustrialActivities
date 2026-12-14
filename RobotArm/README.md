@@ -7,7 +7,7 @@ Version: 0.0.3
 A robotic arm for moving stone pieces.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/RobotArm/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/RobotArm/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.RoboticIndustrialActivities/blob/master/RobotArm/doc/spec.md)
 

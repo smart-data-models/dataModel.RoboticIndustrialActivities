@@ -1,52 +1,363 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    RobotArm: 
-      $ref: "https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/RobotArm/model.yaml#/RobotArm"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/RobotArm/swagger.yaml
 info:
-  description:  |
-    A robotic arm for moving stone pieces.
   title: RobotArm
-  version: "0.0.3"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - RobotArm
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/RobotArm/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/RobotArm/examples/example-normalized.jsonld"
+  description: A robotic arm for moving stone pieces.
+  version: 0.0.3
+externalDocs:
+  description: RobotArm data model
+  url: https://github.com/smart-data-models/dataModel.RoboticIndustrialActivities/tree/master/RobotArm
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getRobotArmEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - RobotArm
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/RobotArm'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/RobotArm/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Robot:FlexEdgeRobot
+                    type: RobotArm
+                    serialNumber: 876543
+                    proState0: '#P_FREE'
+                    proState1: '#P_FREE'
+                    drivesOn: false
+                    drivesOff: true
+                    peripheryReady: true
+                    emergencyStop: false
+                    operatingMode: '#AUT'
+                    positionX: 45
+                    positionY: 100
+                    positionZ: 200
+                    positionA: 20
+                    positionB: 10
+                    positionC: 15
+                    targetPositionX: 45
+                    targetPositionY: 100
+                    targetPositionZ: 200
+                    targetPositionA: 20
+                    targetPositionB: 10
+                    targetPositionC: 15
+                    toolX: 20
+                    toolY: 200
+                    toolZ: 100
+                    toolA: 11
+                    toolB: 33
+                    toolC: 22
+                    baseX: 0
+                    baseY: 0
+                    baseZ: 0
+                    baseA: 0
+                    baseB: 0
+                    baseC: 0
+                    angleAxis1: 10
+                    angleAxis2: 20
+                    angleAxis3: 30
+                    angleAxis4: 40
+                    angleAxis5: 50
+                    angleAxis6: 60
+                    torqueAxis1: 1500
+                    torqueAxis2: 1000
+                    torqueAxis3: 300
+                    torqueAxis4: 0
+                    torqueAxis5: 0
+                    torqueAxis6: 0
+                    maxTorqueAxis1: 4500
+                    maxTorqueAxis2: 4500
+                    maxTorqueAxis3: 4500
+                    maxTorqueAxis4: 4500
+                    maxTorqueAxis5: 4500
+                    maxTorqueAxis6: 4500
+                    velocityAxis1: 6
+                    velocityAxis2: 5
+                    velocityAxis3: 4
+                    velocityAxis4: 3
+                    velocityAxis5: 2
+                    velocityAxis6: 1
+                    maxVelocityAxis1: 100
+                    maxVelocityAxis2: 100
+                    maxVelocityAxis3: 100
+                    maxVelocityAxis4: 100
+                    maxVelocityAxis5: 100
+                    maxVelocityAxis6: 100
+                    measuredCurrentAxis1: 0.1
+                    measuredCurrentAxis2: 0.2
+                    measuredCurrentAxis3: 0.3
+                    measuredCurrentAxis4: 0.4
+                    measuredCurrentAxis5: 0.5
+                    measuredCurrentAxis6: 0.6
+                    estimatedCurrentAxis1: 0.1
+                    estimatedCurrentAxis2: 0.2
+                    estimatedCurrentAxis3: 0.3
+                    estimatedCurrentAxis4: 0.4
+                    estimatedCurrentAxis5: 0.5
+                    estimatedCurrentAxis6: 0.6
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.RoboticIndustrialActivities/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/RobotArm/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Robot:FlexEdgeRobot
+                    type: RobotArm
+                    serialNumber:
+                      type: Property
+                      value: 876543
+                    proState0:
+                      type: Property
+                      value: '#P_FREE'
+                    proState1:
+                      type: Property
+                      value: '#P_FREE'
+                    drivesOn:
+                      type: Property
+                      value: false
+                    drivesOff:
+                      type: Property
+                      value: true
+                    peripheryReady:
+                      type: Property
+                      value: true
+                    emergencyStop:
+                      type: Property
+                      value: false
+                    operatingMode:
+                      type: Property
+                      value: '#AUT'
+                    positionX:
+                      type: Property
+                      value: 45
+                    positionY:
+                      type: Property
+                      value: 100
+                    positionZ:
+                      type: Property
+                      value: 200
+                    positionA:
+                      type: Property
+                      value: 20
+                    positionB:
+                      type: Property
+                      value: 10
+                    positionC:
+                      type: Property
+                      value: 15
+                    targetPositionX:
+                      type: Property
+                      value: 45
+                    targetPositionY:
+                      type: Property
+                      value: 100
+                    targetPositionZ:
+                      type: Property
+                      value: 200
+                    targetPositionA:
+                      type: Property
+                      value: 20
+                    targetPositionB:
+                      type: Property
+                      value: 10
+                    targetPositionC:
+                      type: Property
+                      value: 15
+                    toolX:
+                      type: Property
+                      value: 20
+                    toolY:
+                      type: Property
+                      value: 200
+                    toolZ:
+                      type: Property
+                      value: 100
+                    toolA:
+                      type: Property
+                      value: 11
+                    toolB:
+                      type: Property
+                      value: 33
+                    toolC:
+                      type: Property
+                      value: 22
+                    baseX:
+                      type: Property
+                      value: false
+                    baseY:
+                      type: Property
+                      value: false
+                    baseZ:
+                      type: Property
+                      value: false
+                    baseA:
+                      type: Property
+                      value: false
+                    baseB:
+                      type: Property
+                      value: false
+                    baseC:
+                      type: Property
+                      value: false
+                    angleAxis1:
+                      type: Property
+                      value: 10
+                    angleAxis2:
+                      type: Property
+                      value: 20
+                    angleAxis3:
+                      type: Property
+                      value: 30
+                    angleAxis4:
+                      type: Property
+                      value: 40
+                    angleAxis5:
+                      type: Property
+                      value: 50
+                    angleAxis6:
+                      type: Property
+                      value: 60
+                    torqueAxis1:
+                      type: Property
+                      value: 1500
+                    torqueAxis2:
+                      type: Property
+                      value: 1000
+                    torqueAxis3:
+                      type: Property
+                      value: 300
+                    torqueAxis4:
+                      type: Property
+                      value: false
+                    torqueAxis5:
+                      type: Property
+                      value: false
+                    torqueAxis6:
+                      type: Property
+                      value: false
+                    maxTorqueAxis1:
+                      type: Property
+                      value: 4500
+                    maxTorqueAxis2:
+                      type: Property
+                      value: 4500
+                    maxTorqueAxis3:
+                      type: Property
+                      value: 4500
+                    maxTorqueAxis4:
+                      type: Property
+                      value: 4500
+                    maxTorqueAxis5:
+                      type: Property
+                      value: 4500
+                    maxTorqueAxis6:
+                      type: Property
+                      value: 4500
+                    velocityAxis1:
+                      type: Property
+                      value: 6
+                    velocityAxis2:
+                      type: Property
+                      value: 5
+                    velocityAxis3:
+                      type: Property
+                      value: 4
+                    velocityAxis4:
+                      type: Property
+                      value: 3
+                    velocityAxis5:
+                      type: Property
+                      value: 2
+                    velocityAxis6:
+                      type: Property
+                      value: true
+                    maxVelocityAxis1:
+                      type: Property
+                      value: 100
+                    maxVelocityAxis2:
+                      type: Property
+                      value: 100
+                    maxVelocityAxis3:
+                      type: Property
+                      value: 100
+                    maxVelocityAxis4:
+                      type: Property
+                      value: 100
+                    maxVelocityAxis5:
+                      type: Property
+                      value: 100
+                    maxVelocityAxis6:
+                      type: Property
+                      value: 100
+                    measuredCurrentAxis1:
+                      type: Property
+                      value: 0.1
+                    measuredCurrentAxis2:
+                      type: Property
+                      value: 0.2
+                    measuredCurrentAxis3:
+                      type: Property
+                      value: 0.3
+                    measuredCurrentAxis4:
+                      type: Property
+                      value: 0.4
+                    measuredCurrentAxis5:
+                      type: Property
+                      value: 0.5
+                    measuredCurrentAxis6:
+                      type: Property
+                      value: 0.6
+                    estimatedCurrentAxis1:
+                      type: Property
+                      value: 0.1
+                    estimatedCurrentAxis2:
+                      type: Property
+                      value: 0.2
+                    estimatedCurrentAxis3:
+                      type: Property
+                      value: 0.3
+                    estimatedCurrentAxis4:
+                      type: Property
+                      value: 0.4
+                    estimatedCurrentAxis5:
+                      type: Property
+                      value: 0.5
+                    estimatedCurrentAxis6:
+                      type: Property
+                      value: 0.6
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.RoboticIndustrialActivities/master/context.jsonld
+components:
+  schemas:
+    RobotArm:
+      $ref: https://smart-data-models.github.io/dataModel.RoboticIndustrialActivities/RobotArm/model.yaml#/RobotArm
